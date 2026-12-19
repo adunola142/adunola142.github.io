@@ -44,16 +44,16 @@
       <div class="sdk reveal" id="octopustms">
         <div class="sdk-copy">
           <span class="sdk-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Flagship engineering · Native Android SDK</span>
-          <h2>OctopusTMS: one SDK for four POS terminal makers</h2>
-          <p>I conceived, architected and built OctopusTMS, a Kotlin SDK that puts HorizonPay, Topwise, Dspread and Morefun terminals behind a single API. Our payment apps are written once and run on whichever terminal a client already owns, instead of one app per manufacturer. Card payments flow from the SDK to NIBSS for processing through a backend built by a teammate, and another teammate built the TMS dashboard. It powers the POS and tap-and-pay collections used in 10 hospitals and a filling station operator, with close to 200 terminals deployed.</p>
+          <h2>OctopusTMS: one SDK for five POS terminal makers</h2>
+          <p>I conceived, architected and built OctopusTMS, a Kotlin SDK that puts HorizonPay, Topwise, Dspread, Morefun and Nexgo terminals behind a single API. Our payment apps are written once and run on whichever terminal a client already owns, instead of one app per manufacturer. Card payments flow from the SDK to NIBSS for processing through a backend built by a teammate, and another teammate built the TMS dashboard. It powers the POS and tap-and-pay collections used in 10 hospitals and a filling station operator, with 295+ terminals deployed and counting.</p>
           <ul class="sdk-caps"><li>NIBSS card processing</li><li>EMV chip & contactless</li><li>Mifare / NFC / CPU cards</li><li>QR payments</li><li>PIN pad key injection</li><li>Key management</li><li>Multi-printer support</li><li>Runtime device detection</li></ul>
         </div>
-        <div class="sdk-diagram" aria-label="Diagram: payment apps call one OctopusTMS API, which drives four terminal makers">
+        <div class="sdk-diagram" aria-label="Diagram: payment apps call one OctopusTMS API, which drives five terminal makers">
           <div class="sdk-node app">Flutter POS apps<span>Macro Invoicing · Hospital POS · Tap-and-pay</span></div>
           <div class="sdk-link"></div>
           <div class="sdk-node core"><strong>OctopusTMS</strong><span>One API · Kotlin · Cards via NIBSS</span></div>
           <div class="sdk-fan"></div>
-          <div class="sdk-oems"><div class="sdk-oem">HorizonPay</div><div class="sdk-oem">Topwise</div><div class="sdk-oem">Dspread</div><div class="sdk-oem">Morefun</div></div>
+          <div class="sdk-oems"><div class="sdk-oem">HorizonPay</div><div class="sdk-oem">Topwise</div><div class="sdk-oem">Dspread</div><div class="sdk-oem">Morefun</div><div class="sdk-oem">Nexgo</div></div>
         </div>
       </div>
     </section>
@@ -63,7 +63,7 @@
         <div class="reveal">
           <div class="project-meta"><span class="idx">01</span><span class="badge ">POS app · Built on OctopusTMS</span></div>
           <h3>Macro Invoicing</h3>
-          <p class="project-desc">Flutter POS app for collecting payments on Android card terminals, with native Kotlin connecting it to my OctopusTMS SDK so one app runs on all four terminal makers. Customers pay by card (chip, contactless or swipe, with PIN), bank transfer, Mifare tap-and-pay or cash, including part payments, and the terminal prints customer and merchant receipts. Card payments go to NIBSS for processing through a backend built by a teammate, and another teammate built the TMS dashboard for managing the terminals.</p>
+          <p class="project-desc">Flutter POS app for collecting payments on Android card terminals, with native Kotlin connecting it to my OctopusTMS SDK so one app runs on all five terminal makers. Customers pay by card (chip, contactless or swipe, with PIN), bank transfer, Mifare tap-and-pay or cash, including part payments, and the terminal prints customer and merchant receipts. Card payments go to NIBSS for processing through a backend built by a teammate, and another teammate built the TMS dashboard for managing the terminals.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">Kotlin</span><span class="tag">OctopusTMS</span><span class="tag">NIBSS card payments</span><span class="tag">Receipt printing</span></div>
         </div>
         <div class="project-media" data-proto>
@@ -316,7 +316,7 @@
         <div class="card mini reveal">
           <span class="idx">10</span>
           <h3>Android POS and tap-and-pay</h3>
-          <p>Secure POS app in Kotlin and Flutter: Mifare card tap-and-pay, bank transfers, real-time transactions, invoices and receipt printing. Used in 10 hospitals and by a filling station operator, with close to 200 terminals deployed.</p>
+          <p>Secure POS app in Kotlin and Flutter: Mifare card tap-and-pay, bank transfers, real-time transactions, invoices and receipt printing. Used in 10 hospitals and by a filling station operator, with 295+ terminals deployed and counting.</p>
           <div class="tags"><span class="tag">Kotlin</span><span class="tag">Flutter</span><span class="tag">Mifare NFC</span><span class="tag">POS hardware</span></div>
         </div>
         <div class="card mini reveal">
@@ -351,7 +351,7 @@
           <div>
             <h3>Macrotech Business Solutions</h3>
             <div class="role-title">Lead, Full Stack Developer · Mobile Engineering &amp; Payment Infrastructure</div>
-            <ul><li>Lead a six-person team within a 20-person engineering department: technical direction, code review, quarterly planning and architecture decisions with management.</li><li>With my team, built the POS apps, payment gateway and tap-and-pay system now used in 10 hospitals (including LUTH and hospitals in Jalingo, Wukari and Sokoto) and by a filling station operator in Lagos, with close to 200 terminals deployed.</li><li>Architected OctopusTMS, a unified Android SDK for four POS terminal makers, with EMV/contactless processing, card reading, QR payments and secure key management.</li><li>Integrated virtual account creation, payment processing and identity verification APIs for fintech products.</li><li>Led end-to-end development of TriMed Patient, EstateSphere (used by three estates) and the MRA SWzone Estate App: Flutter/Riverpod frontends with NestJS backends, JWT authentication and role-based access.</li><li>Built Loop (multi-tenant cooperative banking), Nourished Choice (food delivery, NestJS + Prisma) and KeyVend (estate resident app for Lekki Gardens Phase 2).</li><li>Mentor interns in mobile engineering and Node.js backends.</li></ul>
+            <ul><li>Lead a six-person team within a 20-person engineering department: technical direction, code review, quarterly planning and architecture decisions with management.</li><li>With my team, built the POS apps, payment gateway and tap-and-pay system now used in 10 hospitals (including LUTH and hospitals in Jalingo, Wukari and Sokoto) and by a filling station operator in Lagos, with 295+ terminals deployed and counting.</li><li>Architected OctopusTMS, a unified Android SDK for five POS terminal makers, with EMV/contactless processing, card reading, QR payments and secure key management.</li><li>Integrated virtual account creation, payment processing and identity verification APIs for fintech products.</li><li>Led end-to-end development of TriMed Patient, EstateSphere (used by three estates) and the MRA SWzone Estate App: Flutter/Riverpod frontends with NestJS backends, JWT authentication and role-based access.</li><li>Built Loop (multi-tenant cooperative banking), Nourished Choice (food delivery, NestJS + Prisma) and KeyVend (estate resident app for Lekki Gardens Phase 2).</li><li>Mentor interns in mobile engineering and Node.js backends.</li></ul>
           </div>
         </li>
         <li class="role reveal">

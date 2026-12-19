@@ -418,3 +418,16 @@ a.contact-row:hover { padding-left: 12px; color: var(--accent); }
   linear-gradient(color-mix(in srgb, var(--bg) 30%, transparent), color-mix(in srgb, var(--bg) 30%, transparent)) 33.33% 0 / 1.5px 100% no-repeat,
   linear-gradient(color-mix(in srgb, var(--bg) 30%, transparent), color-mix(in srgb, var(--bg) 30%, transparent)) 66.67% 0 / 1.5px 100% no-repeat; }
 @media (max-width: 640px) { .sdk-fan { width: 50%; background: none; } }
+/* Five terminal makers in the SDK diagram */
+.sdk-oems { grid-template-columns: repeat(5, 1fr); gap: 6px; }
+.sdk-oem { font-size: 12.5px; padding: 12px 2px; }
+.sdk-fan { width: 80%; background:
+  linear-gradient(color-mix(in srgb, var(--bg) 30%, transparent), color-mix(in srgb, var(--bg) 30%, transparent)) 25% 0 / 1.5px 100% no-repeat,
+  linear-gradient(color-mix(in srgb, var(--bg) 30%, transparent), color-mix(in srgb, var(--bg) 30%, transparent)) 50% 0 / 1.5px 100% no-repeat,
+  linear-gradient(color-mix(in srgb, var(--bg) 30%, transparent), color-mix(in srgb, var(--bg) 30%, transparent)) 75% 0 / 1.5px 100% no-repeat; }
+@media (max-width: 640px) {
+  .sdk-oems { grid-template-columns: repeat(6, 1fr); }
+  .sdk-oem { grid-column: span 2; }
+  .sdk-oem:nth-child(4) { grid-column: 2 / span 2; }
+  .sdk-fan { width: 67%; background: none; }
+}
