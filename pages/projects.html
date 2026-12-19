@@ -36,219 +36,274 @@
       <div class="container">
         <span class="eyebrow">Built and shipped</span>
         <h1>Projects &amp; experience</h1>
-        <p>Real products with real users, from hospital payments and estate management to cooperative banking and food delivery. Swipe through the screens on each one.</p>
+        <p>Real products with real users, from POS infrastructure and hospital payments to estate management and cooperative banking. Each app is a tappable prototype: tap the buttons to move through it.</p>
+      </div>
+    </section>
+
+    <section class="container sdk-wrap" aria-label="Flagship SDK">
+      <div class="sdk reveal" id="octopustms">
+        <div class="sdk-copy">
+          <span class="sdk-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Flagship engineering · Native Android SDK</span>
+          <h2>OctopusTMS: one SDK for four POS terminal makers</h2>
+          <p>I conceived, architected and built OctopusTMS, a Kotlin SDK that puts HorizonPay, Topwise, Dspread and Morefun terminals behind a single API. Our payment apps are written once and run on whichever terminal a client already owns, instead of one app per manufacturer. Card payments flow from the SDK to NIBSS for processing through a backend built by a teammate, and another teammate built the TMS dashboard. It powers the POS and tap-and-pay collections used in 10 hospitals and a filling station operator, with close to 200 terminals deployed.</p>
+          <ul class="sdk-caps"><li>NIBSS card processing</li><li>EMV chip & contactless</li><li>Mifare / NFC / CPU cards</li><li>QR payments</li><li>PIN pad key injection</li><li>Key management</li><li>Multi-printer support</li><li>Runtime device detection</li></ul>
+        </div>
+        <div class="sdk-diagram" aria-label="Diagram: payment apps call one OctopusTMS API, which drives four terminal makers">
+          <div class="sdk-node app">Flutter POS apps<span>Macro Invoicing · Hospital POS · Tap-and-pay</span></div>
+          <div class="sdk-link"></div>
+          <div class="sdk-node core"><strong>OctopusTMS</strong><span>One API · Kotlin · Cards via NIBSS</span></div>
+          <div class="sdk-fan"></div>
+          <div class="sdk-oems"><div class="sdk-oem">HorizonPay</div><div class="sdk-oem">Topwise</div><div class="sdk-oem">Dspread</div><div class="sdk-oem">Morefun</div></div>
+        </div>
       </div>
     </section>
 
     <section class="container" aria-label="Key projects">
+      <article class="project" id="pos">
+        <div class="reveal">
+          <div class="project-meta"><span class="idx">01</span><span class="badge ">POS app · Built on OctopusTMS</span></div>
+          <h3>Macro Invoicing</h3>
+          <p class="project-desc">Flutter POS app for collecting payments on Android card terminals, with native Kotlin connecting it to my OctopusTMS SDK so one app runs on all four terminal makers. Customers pay by card (chip, contactless or swipe, with PIN), bank transfer, Mifare tap-and-pay or cash, including part payments, and the terminal prints customer and merchant receipts. Card payments go to NIBSS for processing through a backend built by a teammate, and another teammate built the TMS dashboard for managing the terminals.</p>
+          <div class="tags"><span class="tag">Flutter</span><span class="tag">Kotlin</span><span class="tag">OctopusTMS</span><span class="tag">NIBSS card payments</span><span class="tag">Receipt printing</span></div>
+        </div>
+        <div class="project-media" data-proto>
+          <div class="phone">
+            <div class="proto-screen" aria-live="polite" style="aspect-ratio:720 / 1250">
+            <div class="scr on" data-n="1" data-name="home"><img src="../screenshots/pos-1.jpg" alt="Macro Invoicing home" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:53%;width:48%;height:27%" data-go="2" aria-label="Pay with invoice"></button><button type="button" class="hs" style="left:1%;top:26%;width:48%;height:26%" data-go="!Create invoice (demo)" aria-label="Create invoice"></button><button type="button" class="hs" style="left:51%;top:26%;width:46%;height:26%" data-go="!Register a Mifare card (demo)" aria-label="Register card"></button><button type="button" class="hs" style="left:87%;top:3%;width:12%;height:7%" data-go="!Log out (demo)" aria-label="Log out"></button></div>
+            <div class="scr" data-n="2" data-name="choose payment method"><img src="../screenshots/pos-2.jpg" alt="Macro Invoicing choose payment method" loading="lazy" decoding="async"><button type="button" class="hs" style="left:0%;top:5%;width:12%;height:6%" data-go="1" aria-label="Back"></button><button type="button" class="hs" style="left:8%;top:67%;width:87%;height:7%" data-go="3" aria-label="Pay with card"></button><button type="button" class="hs" style="left:8%;top:59%;width:60%;height:7%" data-go="!Bank transfer: customer pays to an account shown here (demo)" aria-label="Pay with bank transfer"></button><button type="button" class="hs" style="left:8%;top:75%;width:87%;height:7%" data-go="!Tap &amp; Pay uses Mifare cards (demo)" aria-label="Tap and pay"></button><button type="button" class="hs" style="left:8%;top:84%;width:87%;height:7%" data-go="!Cash payment recorded (demo)" aria-label="Pay with cash"></button><button type="button" class="hs" style="left:8%;top:45%;width:87%;height:10%" data-go="!Enter part payment (demo)" aria-label="Pay as instalment"></button></div>
+            <div class="scr" data-n="3" data-name="select account type"><img src="../screenshots/pos-3.jpg" alt="Macro Invoicing select account type" loading="lazy" decoding="async"><button type="button" class="hs" style="left:0%;top:5%;width:12%;height:6%" data-go="2" aria-label="Back"></button><button type="button" class="hs" style="left:2%;top:63%;width:96%;height:7%" data-go="4" aria-label="Default account"></button><button type="button" class="hs" style="left:2%;top:72%;width:96%;height:24%" data-go="4" aria-label="Choose account type"></button></div>
+            <div class="scr" data-n="4" data-name="tap, insert or swipe card"><img src="../screenshots/pos-4.jpg" alt="Macro Invoicing tap, insert or swipe card" loading="lazy" decoding="async"><button type="button" class="hs" style="left:0%;top:5%;width:12%;height:6%" data-go="2" aria-label="Back"></button><button type="button" class="hs" style="left:30%;top:55%;width:40%;height:22%" data-go="5" aria-label="Tap, insert or swipe card"></button><button type="button" class="hs" style="left:3%;top:78%;width:94%;height:8%" data-go="5" aria-label="Tap, insert or swipe"></button><button type="button" class="hs" style="left:3%;top:88%;width:94%;height:7%" data-go="2" aria-label="Cancel"></button></div>
+            <div class="scr" data-n="5" data-name="card detected" data-auto="1300:6"><img src="../screenshots/pos-5.jpg" alt="Macro Invoicing card detected" loading="lazy" decoding="async"><button type="button" class="hs" style="left:0%;top:40%;width:100%;height:46%" data-go="6" aria-label="Continue"></button><button type="button" class="hs" style="left:3%;top:88%;width:94%;height:7%" data-go="2" aria-label="Cancel"></button></div>
+            <div class="scr" data-n="6" data-name="enter PIN"><img src="../screenshots/pos-6.jpg" alt="Macro Invoicing enter PIN" loading="lazy" decoding="async"><button type="button" class="hs" style="left:84%;top:80%;width:16%;height:20%" data-go="7" aria-label="OK"></button><button type="button" class="hs" style="left:0%;top:91%;width:28%;height:9%" data-go="2" aria-label="Cancel"></button><button type="button" class="hs" style="left:0%;top:61%;width:82%;height:30%" data-go="!Secure PIN pad provided by the terminal (demo)" aria-label="PIN keypad"></button></div>
+            <div class="scr" data-n="7" data-name="processing" data-auto="1500:8"><img src="../screenshots/pos-7.jpg" alt="Macro Invoicing processing" loading="lazy" decoding="async"></div>
+            <div class="scr" data-n="8" data-name="receipt printed"><img src="../screenshots/pos-8.jpg" alt="Macro Invoicing receipt printed" loading="lazy" decoding="async"><button type="button" class="hs" style="left:74%;top:57%;width:14%;height:7%" data-go="9" aria-label="Yes, print merchant copy"></button><button type="button" class="hs" style="left:61%;top:57%;width:11%;height:7%" data-go="9" aria-label="No"></button></div>
+            <div class="scr" data-n="9" data-name="approved"><img src="../screenshots/pos-9.jpg" alt="Macro Invoicing approved" loading="lazy" decoding="async"><button type="button" class="hs" style="left:3%;top:93%;width:94%;height:6%" data-go="1" aria-label="Done"></button><button type="button" class="hs" style="left:87%;top:3%;width:12%;height:7%" data-go="!Log out (demo)" aria-label="Log out"></button></div>
+              <div class="proto-toast" role="status"></div>
+            </div>
+          </div>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">home</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
+          </div>
+        </div>
+      </article>
       <article class="project" id="kv">
         <div class="reveal">
-          <div class="project-meta"><span class="idx">01</span><span class="badge live">Live on App Store &amp; Google Play</span></div>
+          <div class="project-meta"><span class="idx">02</span><span class="badge live">Live on App Store &amp; Google Play</span></div>
           <h3>KeyVend</h3>
           <p class="project-desc">Estate resident app, &quot;Your Estate Digital Key&quot;, built in Flutter for Lekki Gardens Phase 2. In-app wallet with fund and pay flows, visitor PINs for gate access, service-charge and levy payments, smart water-meter token top-ups, dependants, estate announcements and support tickets.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">In-app wallet</span><span class="tag">Visitor access PINs</span><span class="tag">Community platform</span></div>
           <div class="stores"><a class="store" href="https://play.google.com/store/search?q=keyvend&amp;c=apps&amp;hl=en" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.3v17.8c0 .6.2 1 .6 1.3l10-10.2zM17 8.9L5.4.6 14.6 9.9zM5.4 23.4L17 15.1l-2.4-2.4zM20.6 10.8l-2.7-1.5-2.6 2.7 2.6 2.7 2.7-1.6c.9-.5.9-1.8 0-2.3z"/></svg>Google Play</a><a class="store" href="https://apps.apple.com/ng/app/keyvend/id6815844202" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.19 1.28-2.17 3.83.03 3.02 2.65 4.03 2.68 4.04l-.06.21zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a></div>
         </div>
-        <div class="project-media" data-carousel>
+        <div class="project-media" data-proto>
           <div class="phone">
-            <div class="track" tabindex="0" aria-label="KeyVend screenshots">
-            <img src="../screenshots/keyvend-1.jpg" alt="KeyVend home dashboard" loading="lazy" decoding="async">
-            <img src="../screenshots/keyvend-2.jpg" alt="KeyVend invite visitor" loading="lazy" decoding="async">
-            <img src="../screenshots/keyvend-3.jpg" alt="KeyVend make payment" loading="lazy" decoding="async">
-            <img src="../screenshots/keyvend-4.jpg" alt="KeyVend water token" loading="lazy" decoding="async">
-            <img src="../screenshots/keyvend-5.jpg" alt="KeyVend dependants" loading="lazy" decoding="async">
-            <img src="../screenshots/keyvend-6.jpg" alt="KeyVend wallet" loading="lazy" decoding="async">
+            <div class="proto-screen" aria-live="polite">
+            <div class="scr on" data-n="1" data-name="home dashboard"><img src="../screenshots/keyvend-1.jpg" alt="KeyVend home dashboard" loading="lazy" decoding="async"><button type="button" class="hs" style="left:60%;top:40%;width:24%;height:7%" data-go="6" aria-label="Fund wallet"></button><button type="button" class="hs" style="left:4%;top:54%;width:92%;height:7%" data-go="2" aria-label="Invite visitors"></button><button type="button" class="hs" style="left:4%;top:62%;width:92%;height:7%" data-go="3" aria-label="Make payment"></button><button type="button" class="hs" style="left:4%;top:70%;width:92%;height:7%" data-go="4" aria-label="Purchase water token"></button><button type="button" class="hs" style="left:27%;top:88%;width:12%;height:7%" data-go="2" aria-label="Visitors tab"></button><button type="button" class="hs" style="left:43%;top:88%;width:14%;height:7%" data-go="3" aria-label="Payments tab"></button><button type="button" class="hs" style="left:60%;top:88%;width:14%;height:7%" data-go="4" aria-label="Water tab"></button><button type="button" class="hs" style="left:77%;top:88%;width:15%;height:7%" data-go="5" aria-label="Menu"></button></div>
+            <div class="scr" data-n="2" data-name="invite visitor"><img src="../screenshots/keyvend-2.jpg" alt="KeyVend invite visitor" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:9%;width:12%;height:6%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:7%;top:72%;width:86%;height:6%" data-go="!Access code generated (demo)" aria-label="Generate access code"></button></div>
+            <div class="scr" data-n="3" data-name="make payment"><img src="../screenshots/keyvend-3.jpg" alt="KeyVend make payment" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:9%;width:12%;height:6%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:5%;top:29%;width:90%;height:6%" data-go="!Demo prototype · no live transactions" aria-label="Pay all"></button><button type="button" class="hs" style="left:15%;top:51%;width:75%;height:5%" data-go="!Demo prototype · no live transactions" aria-label="Pay now"></button></div>
+            <div class="scr" data-n="4" data-name="water token"><img src="../screenshots/keyvend-4.jpg" alt="KeyVend water token" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:9%;width:12%;height:6%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:20%;top:75%;width:60%;height:6%" data-go="!Demo prototype · no live transactions" aria-label="Pay service charge"></button></div>
+            <div class="scr" data-n="5" data-name="dependants"><img src="../screenshots/keyvend-5.jpg" alt="KeyVend dependants" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:9%;width:12%;height:6%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:55%;top:14%;width:40%;height:6%" data-go="!Add a dependant (demo)" aria-label="Add dependant"></button></div>
+            <div class="scr" data-n="6" data-name="wallet"><img src="../screenshots/keyvend-6.jpg" alt="KeyVend wallet" loading="lazy" decoding="async"><button type="button" class="hs" style="left:4%;top:88%;width:13%;height:7%" data-go="1" aria-label="Home tab"></button><button type="button" class="hs" style="left:20%;top:88%;width:14%;height:7%" data-go="2" aria-label="Visitors tab"></button><button type="button" class="hs" style="left:60%;top:88%;width:14%;height:7%" data-go="4" aria-label="Water tab"></button><button type="button" class="hs" style="left:5%;top:32%;width:90%;height:6%" data-go="!Demo prototype · no live transactions" aria-label="Fund wallet"></button></div>
+              <div class="proto-toast" role="status"></div>
             </div>
           </div>
-          <div class="carousel-ui">
-            <button class="arrow prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <div class="dots"></div>
-            <button class="arrow next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">home dashboard</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </article>
       <article class="project" id="loop">
         <div class="reveal">
-          <div class="project-meta"><span class="idx">02</span><span class="badge live">Live on Google Play · App Store in review</span></div>
+          <div class="project-meta"><span class="idx">03</span><span class="badge live">Live on Google Play · App Store in review</span></div>
           <h3>Loop</h3>
           <p class="project-desc">Cooperative and microfinance app. I built the Flutter (Riverpod) mobile app on a multi-tenant architecture with isolated tenant data: capital, savings, loan and transaction accounts, loan requests with eligibility checks, guarantor requests, and bill payments for airtime, data and electricity.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">Multi-tenancy</span><span class="tag">Loan management</span></div>
           <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.ng.loopcom" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.3v17.8c0 .6.2 1 .6 1.3l10-10.2zM17 8.9L5.4.6 14.6 9.9zM5.4 23.4L17 15.1l-2.4-2.4zM20.6 10.8l-2.7-1.5-2.6 2.7 2.6 2.7 2.7-1.6c.9-.5.9-1.8 0-2.3z"/></svg>Google Play</a><span class="store muted"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.19 1.28-2.17 3.83.03 3.02 2.65 4.03 2.68 4.04l-.06.21zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store · In review</span></div>
         </div>
-        <div class="project-media" data-carousel>
+        <div class="project-media" data-proto>
           <div class="phone">
-            <div class="track" tabindex="0" aria-label="Loop screenshots">
-            <img src="../screenshots/loop-1.jpg" alt="Loop sign in" loading="lazy" decoding="async">
-            <img src="../screenshots/loop-2.jpg" alt="Loop dashboard" loading="lazy" decoding="async">
-            <img src="../screenshots/loop-3.jpg" alt="Loop utilities" loading="lazy" decoding="async">
-            <img src="../screenshots/loop-4.jpg" alt="Loop data bundle" loading="lazy" decoding="async">
-            <img src="../screenshots/loop-5.jpg" alt="Loop electricity" loading="lazy" decoding="async">
-            <img src="../screenshots/loop-6.jpg" alt="Loop profile" loading="lazy" decoding="async">
+            <div class="proto-screen" aria-live="polite">
+            <div class="scr on" data-n="1" data-name="sign in"><img src="../screenshots/loop-1.jpg" alt="Loop sign in" loading="lazy" decoding="async"><button type="button" class="hs" style="left:8%;top:75%;width:84%;height:8%" data-go="2" aria-label="Sign in"></button></div>
+            <div class="scr" data-n="2" data-name="dashboard"><img src="../screenshots/loop-2.jpg" alt="Loop dashboard" loading="lazy" decoding="async"><button type="button" class="hs" style="left:48%;top:53%;width:16%;height:10%" data-go="3" aria-label="Utilities"></button><button type="button" class="hs" style="left:52%;top:92%;width:16%;height:7%" data-go="3" aria-label="Utilities tab"></button><button type="button" class="hs" style="left:80%;top:92%;width:16%;height:7%" data-go="6" aria-label="Profile tab"></button><button type="button" class="hs" style="left:3%;top:53%;width:19%;height:10%" data-go="!Loan request (demo)" aria-label="Request loan"></button></div>
+            <div class="scr" data-n="3" data-name="utilities"><img src="../screenshots/loop-3.jpg" alt="Loop utilities" loading="lazy" decoding="async"><button type="button" class="hs" style="left:35%;top:23%;width:29%;height:14%" data-go="4" aria-label="Data bundle"></button><button type="button" class="hs" style="left:66%;top:23%;width:30%;height:14%" data-go="5" aria-label="Electricity"></button><button type="button" class="hs" style="left:3%;top:92%;width:15%;height:7%" data-go="2" aria-label="Home tab"></button><button type="button" class="hs" style="left:80%;top:92%;width:16%;height:7%" data-go="6" aria-label="Profile tab"></button></div>
+            <div class="scr" data-n="4" data-name="data bundle"><img src="../screenshots/loop-4.jpg" alt="Loop data bundle" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:6%;width:12%;height:7%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:5%;top:45%;width:90%;height:10%" data-go="!Bundle selected (demo)" aria-label="Choose bundle"></button><button type="button" class="hs" style="left:5%;top:55%;width:90%;height:9%" data-go="!Bundle selected (demo)" aria-label="Choose bundle"></button></div>
+            <div class="scr" data-n="5" data-name="electricity"><img src="../screenshots/loop-5.jpg" alt="Loop electricity" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:6%;width:12%;height:7%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:3%;top:92%;width:15%;height:7%" data-go="2" aria-label="Home tab"></button><button type="button" class="hs" style="left:52%;top:92%;width:16%;height:7%" data-go="3" aria-label="Utilities tab"></button><button type="button" class="hs" style="left:80%;top:92%;width:16%;height:7%" data-go="6" aria-label="Profile tab"></button><button type="button" class="hs" style="left:4%;top:33%;width:92%;height:30%" data-go="!Distributor selected (demo)" aria-label="Choose distributor"></button></div>
+            <div class="scr" data-n="6" data-name="profile"><img src="../screenshots/loop-6.jpg" alt="Loop profile" loading="lazy" decoding="async"><button type="button" class="hs" style="left:3%;top:92%;width:15%;height:7%" data-go="2" aria-label="Home tab"></button><button type="button" class="hs" style="left:52%;top:92%;width:16%;height:7%" data-go="3" aria-label="Utilities tab"></button><button type="button" class="hs" style="left:5%;top:87%;width:90%;height:6%" data-go="1" aria-label="Log out"></button></div>
+              <div class="proto-toast" role="status"></div>
             </div>
           </div>
-          <div class="carousel-ui">
-            <button class="arrow prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <div class="dots"></div>
-            <button class="arrow next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">sign in</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </article>
       <article class="project" id="luth">
         <div class="reveal">
-          <div class="project-meta"><span class="idx">03</span><span class="badge beta">In store testing</span></div>
+          <div class="project-meta"><span class="idx">04</span><span class="badge beta">In store testing</span></div>
           <h3>LUTH Patient App</h3>
           <p class="project-desc">Digital health app for Lagos University Teaching Hospital. I led end-to-end development: a Flutter (Riverpod) frontend and a NestJS backend with REST APIs for UHID-based JWT authentication and RRR invoice and billing logic. Hospital bills paid by bank transfer or QR/card, telemedicine access and SERVICOM support.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">NestJS</span><span class="tag">Healthtech</span></div>
           <div class="stores"><a class="store" href="https://play.google.com/apps/testing/com.luth.patientapp" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.3v17.8c0 .6.2 1 .6 1.3l10-10.2zM17 8.9L5.4.6 14.6 9.9zM5.4 23.4L17 15.1l-2.4-2.4zM20.6 10.8l-2.7-1.5-2.6 2.7 2.6 2.7 2.7-1.6c.9-.5.9-1.8 0-2.3z"/></svg>Google Play · Testing</a></div>
         </div>
-        <div class="project-media" data-carousel>
+        <div class="project-media" data-proto>
           <div class="phone">
-            <div class="track" tabindex="0" aria-label="LUTH Patient App screenshots">
-            <img src="../screenshots/luth-1.jpg" alt="LUTH Patient App welcome" loading="lazy" decoding="async">
-            <img src="../screenshots/luth-2.jpg" alt="LUTH Patient App create account" loading="lazy" decoding="async">
-            <img src="../screenshots/luth-3.jpg" alt="LUTH Patient App home dashboard" loading="lazy" decoding="async">
-            <img src="../screenshots/luth-4.jpg" alt="LUTH Patient App invoice details" loading="lazy" decoding="async">
-            <img src="../screenshots/luth-5.jpg" alt="LUTH Patient App payment" loading="lazy" decoding="async">
-            <img src="../screenshots/luth-6.jpg" alt="LUTH Patient App SERVICOM support" loading="lazy" decoding="async">
+            <div class="proto-screen" aria-live="polite">
+            <div class="scr on" data-n="1" data-name="welcome"><img src="../screenshots/luth-1.jpg" alt="LUTH Patient App welcome" loading="lazy" decoding="async"><button type="button" class="hs" style="left:6%;top:73%;width:88%;height:7%" data-go="2" aria-label="Sign up with UHID"></button><button type="button" class="hs" style="left:6%;top:81%;width:88%;height:6%" data-go="2" aria-label="Log in"></button></div>
+            <div class="scr" data-n="2" data-name="create account"><img src="../screenshots/luth-2.jpg" alt="LUTH Patient App create account" loading="lazy" decoding="async"><button type="button" class="hs" style="left:58%;top:17%;width:39%;height:18%" data-go="3" aria-label="Pay invoice"></button><button type="button" class="hs" style="left:55%;top:40%;width:42%;height:11%" data-go="4" aria-label="Pay invoice"></button><button type="button" class="hs" style="left:5%;top:40%;width:45%;height:11%" data-go="4" aria-label="Pay for services"></button><button type="button" class="hs" style="left:5%;top:53%;width:92%;height:6%" data-go="5" aria-label="SERVICOM support"></button><button type="button" class="hs" style="left:82%;top:61%;width:17%;height:4%" data-go="4" aria-label="See all invoices"></button><button type="button" class="hs" style="left:5%;top:66%;width:92%;height:9%" data-go="3" aria-label="Open invoice"></button><button type="button" class="hs" style="left:86%;top:92%;width:13%;height:7%" data-go="5" aria-label="Guide tab"></button></div>
+            <div class="scr" data-n="3" data-name="home dashboard"><img src="../screenshots/luth-3.jpg" alt="LUTH Patient App home dashboard" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:5%;top:88%;width:90%;height:8%" data-go="!Demo prototype · no live transactions" aria-label="Pay"></button></div>
+            <div class="scr" data-n="4" data-name="invoice details"><img src="../screenshots/luth-4.jpg" alt="LUTH Patient App invoice details" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:5%;top:34%;width:92%;height:11%" data-go="3" aria-label="Open invoice"></button><button type="button" class="hs" style="left:5%;top:46%;width:92%;height:10%" data-go="3" aria-label="Open invoice"></button></div>
+            <div class="scr" data-n="5" data-name="payment"><img src="../screenshots/luth-5.jpg" alt="LUTH Patient App payment" loading="lazy" decoding="async"><button type="button" class="hs" style="left:63%;top:18%;width:35%;height:20%" data-go="6" aria-label="Health information"></button><button type="button" class="hs" style="left:2%;top:18%;width:46%;height:20%" data-go="!Clinics &amp; departments (demo)" aria-label="Clinics"></button><button type="button" class="hs" style="left:2%;top:92%;width:14%;height:7%" data-go="2" aria-label="Home tab"></button></div>
+            <div class="scr" data-n="6" data-name="SERVICOM support"><img src="../screenshots/luth-6.jpg" alt="LUTH Patient App SERVICOM support" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button></div>
+              <div class="proto-toast" role="status"></div>
             </div>
           </div>
-          <div class="carousel-ui">
-            <button class="arrow prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <div class="dots"></div>
-            <button class="arrow next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">welcome</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </article>
       <article class="project" id="tm">
         <div class="reveal">
-          <div class="project-meta"><span class="idx">04</span><span class="badge ">Multi-hospital patient app</span></div>
+          <div class="project-meta"><span class="idx">05</span><span class="badge ">Multi-hospital patient app</span></div>
           <h3>TriMed Patient</h3>
           <p class="project-desc">Patient app connecting people to Federal Medical Centres, teaching hospitals and specialist hospitals from one account, with the option to switch hospitals. Patients pay bills by bank transfer that is confirmed immediately, or with a QR code scanned on a POS for card payments. It also offers video consultations, doctor chat, appointment booking, lab and radiology results, receipts and a hospital guide.</p>
           <div class="tags"><span class="tag">Healthtech</span><span class="tag">Payments</span><span class="tag">Telemedicine</span><span class="tag">Multi-hospital</span></div>
         </div>
-        <div class="project-media" data-carousel>
+        <div class="project-media" data-proto>
           <div class="phone">
-            <div class="track" tabindex="0" aria-label="TriMed Patient screenshots">
-            <img src="../screenshots/trimed-1.jpg" alt="TriMed Patient welcome" loading="lazy" decoding="async">
-            <img src="../screenshots/trimed-2.jpg" alt="TriMed Patient secure records" loading="lazy" decoding="async">
-            <img src="../screenshots/trimed-3.jpg" alt="TriMed Patient select healthcare category" loading="lazy" decoding="async">
-            <img src="../screenshots/trimed-4.jpg" alt="TriMed Patient home dashboard" loading="lazy" decoding="async">
-            <img src="../screenshots/trimed-5.jpg" alt="TriMed Patient pay for service" loading="lazy" decoding="async">
-            <img src="../screenshots/trimed-6.jpg" alt="TriMed Patient telemedicine" loading="lazy" decoding="async">
-            <img src="../screenshots/trimed-7.jpg" alt="TriMed Patient appointments" loading="lazy" decoding="async">
-            <img src="../screenshots/trimed-8.jpg" alt="TriMed Patient patient guide" loading="lazy" decoding="async">
+            <div class="proto-screen" aria-live="polite">
+            <div class="scr on" data-n="1" data-name="welcome"><img src="../screenshots/trimed-1.jpg" alt="TriMed Patient welcome" loading="lazy" decoding="async"><button type="button" class="hs" style="left:5%;top:90%;width:90%;height:7%" data-go="2" aria-label="Continue"></button><button type="button" class="hs" style="left:82%;top:8%;width:14%;height:5%" data-go="3" aria-label="Skip"></button></div>
+            <div class="scr" data-n="2" data-name="secure records"><img src="../screenshots/trimed-2.jpg" alt="TriMed Patient secure records" loading="lazy" decoding="async"><button type="button" class="hs" style="left:8%;top:90%;width:84%;height:7%" data-go="3" aria-label="Get started"></button></div>
+            <div class="scr" data-n="3" data-name="select healthcare category"><img src="../screenshots/trimed-3.jpg" alt="TriMed Patient select healthcare category" loading="lazy" decoding="async"><button type="button" class="hs" style="left:5%;top:19%;width:92%;height:14%" data-go="4" aria-label="Federal Medical Centre"></button><button type="button" class="hs" style="left:5%;top:35%;width:92%;height:13%" data-go="4" aria-label="Teaching hospital"></button><button type="button" class="hs" style="left:5%;top:50%;width:92%;height:13%" data-go="4" aria-label="Specialist hospital"></button></div>
+            <div class="scr" data-n="4" data-name="home dashboard"><img src="../screenshots/trimed-4.jpg" alt="TriMed Patient home dashboard" loading="lazy" decoding="async"><button type="button" class="hs" style="left:3%;top:47%;width:30%;height:11%" data-go="5" aria-label="Pay for service"></button><button type="button" class="hs" style="left:35%;top:47%;width:30%;height:11%" data-go="7" aria-label="Appointments"></button><button type="button" class="hs" style="left:66%;top:47%;width:31%;height:11%" data-go="!Messages (demo)" aria-label="Messages"></button><button type="button" class="hs" style="left:65%;top:61%;width:28%;height:8%" data-go="7" aria-label="Book now"></button><button type="button" class="hs" style="left:38%;top:88%;width:24%;height:10%" data-go="6" aria-label="Telemedicine"></button><button type="button" class="hs" style="left:86%;top:92%;width:13%;height:7%" data-go="8" aria-label="Guide tab"></button><button type="button" class="hs" style="left:84%;top:42%;width:14%;height:4%" data-go="!All services (demo)" aria-label="See all"></button></div>
+            <div class="scr" data-n="5" data-name="pay for service"><img src="../screenshots/trimed-5.jpg" alt="TriMed Patient pay for service" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:8%;width:11%;height:5%" data-go="back" aria-label="Back"></button></div>
+            <div class="scr" data-n="6" data-name="telemedicine"><img src="../screenshots/trimed-6.jpg" alt="TriMed Patient telemedicine" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:8%;width:11%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:3%;top:24%;width:21%;height:6%" data-go="!Joining call (demo)" aria-label="Join call"></button><button type="button" class="hs" style="left:2%;top:92%;width:13%;height:7%" data-go="4" aria-label="Home tab"></button><button type="button" class="hs" style="left:86%;top:92%;width:13%;height:7%" data-go="8" aria-label="Guide tab"></button></div>
+            <div class="scr" data-n="7" data-name="appointments"><img src="../screenshots/trimed-7.jpg" alt="TriMed Patient appointments" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:8%;width:11%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:8%;top:23%;width:40%;height:6%" data-go="!Book appointment (demo)" aria-label="Book new appointment"></button></div>
+            <div class="scr" data-n="8" data-name="patient guide"><img src="../screenshots/trimed-8.jpg" alt="TriMed Patient patient guide" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:8%;width:11%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:2%;top:92%;width:13%;height:7%" data-go="4" aria-label="Home tab"></button><button type="button" class="hs" style="left:38%;top:88%;width:24%;height:10%" data-go="6" aria-label="Telemedicine"></button></div>
+              <div class="proto-toast" role="status"></div>
             </div>
           </div>
-          <div class="carousel-ui">
-            <button class="arrow prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <div class="dots"></div>
-            <button class="arrow next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">welcome</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </article>
       <article class="project" id="es">
         <div class="reveal">
-          <div class="project-meta"><span class="idx">05</span><span class="badge live">Live on Google Play · Used by 3 estates</span></div>
+          <div class="project-meta"><span class="idx">06</span><span class="badge live">Live on Google Play · Used by 3 estates</span></div>
           <h3>EstateSphere</h3>
           <p class="project-desc">Multi-tenant estate management platform serving several residential estates from one codebase, with each estate&#x27;s data kept separate. Residents create visitor passes, pay dues and levies, buy airtime, data and electricity, book the estate shuttle, raise SOS alerts and add household members to one account. Flutter frontend and NestJS backend.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">NestJS</span><span class="tag">Multi-tenancy</span><span class="tag">Payments</span></div>
           <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=com.macrotech.estate_sphere" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.3v17.8c0 .6.2 1 .6 1.3l10-10.2zM17 8.9L5.4.6 14.6 9.9zM5.4 23.4L17 15.1l-2.4-2.4zM20.6 10.8l-2.7-1.5-2.6 2.7 2.6 2.7 2.7-1.6c.9-.5.9-1.8 0-2.3z"/></svg>Google Play</a></div>
         </div>
-        <div class="project-media" data-carousel>
+        <div class="project-media" data-proto>
           <div class="phone">
-            <div class="track" tabindex="0" aria-label="EstateSphere screenshots">
-            <img src="../screenshots/estatesphere-1.jpg" alt="EstateSphere welcome" loading="lazy" decoding="async">
-            <img src="../screenshots/estatesphere-2.jpg" alt="EstateSphere home" loading="lazy" decoding="async">
-            <img src="../screenshots/estatesphere-3.jpg" alt="EstateSphere visitor pass" loading="lazy" decoding="async">
-            <img src="../screenshots/estatesphere-4.jpg" alt="EstateSphere bills and levies" loading="lazy" decoding="async">
-            <img src="../screenshots/estatesphere-5.jpg" alt="EstateSphere airtime and data" loading="lazy" decoding="async">
-            <img src="../screenshots/estatesphere-6.jpg" alt="EstateSphere electricity" loading="lazy" decoding="async">
-            <img src="../screenshots/estatesphere-7.jpg" alt="EstateSphere estate shuttle" loading="lazy" decoding="async">
-            <img src="../screenshots/estatesphere-8.jpg" alt="EstateSphere household" loading="lazy" decoding="async">
+            <div class="proto-screen" aria-live="polite">
+            <div class="scr on" data-n="1" data-name="welcome"><img src="../screenshots/estatesphere-1.jpg" alt="EstateSphere welcome" loading="lazy" decoding="async"><button type="button" class="hs" style="left:4%;top:83%;width:92%;height:7%" data-go="2" aria-label="Get started"></button><button type="button" class="hs" style="left:4%;top:91%;width:92%;height:7%" data-go="2" aria-label="Sign in"></button></div>
+            <div class="scr" data-n="2" data-name="home"><img src="../screenshots/estatesphere-2.jpg" alt="EstateSphere home" loading="lazy" decoding="async"><button type="button" class="hs" style="left:52%;top:42%;width:44%;height:6%" data-go="4" aria-label="Pay now"></button><button type="button" class="hs" style="left:4%;top:57%;width:28%;height:13%" data-go="3" aria-label="Visitor pass"></button><button type="button" class="hs" style="left:35%;top:57%;width:30%;height:13%" data-go="4" aria-label="Bills &amp; levies"></button><button type="button" class="hs" style="left:68%;top:57%;width:28%;height:13%" data-go="!SOS alert sent to security (demo)" aria-label="SOS"></button><button type="button" class="hs" style="left:4%;top:73%;width:20%;height:13%" data-go="5" aria-label="Airtime &amp; data"></button><button type="button" class="hs" style="left:27%;top:73%;width:20%;height:13%" data-go="6" aria-label="Electricity"></button><button type="button" class="hs" style="left:50%;top:73%;width:20%;height:13%" data-go="!Water (demo)" aria-label="Water"></button><button type="button" class="hs" style="left:73%;top:73%;width:23%;height:13%" data-go="7" aria-label="Shuttle"></button><button type="button" class="hs" style="left:27%;top:90%;width:15%;height:7%" data-go="3" aria-label="Passes tab"></button><button type="button" class="hs" style="left:48%;top:90%;width:14%;height:7%" data-go="4" aria-label="Bills tab"></button><button type="button" class="hs" style="left:70%;top:90%;width:16%;height:7%" data-go="8" aria-label="Profile"></button></div>
+            <div class="scr" data-n="3" data-name="visitor pass"><img src="../screenshots/estatesphere-3.jpg" alt="EstateSphere visitor pass" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:9%;top:59%;width:53%;height:9%" data-go="!Purpose selected (demo)" aria-label="Personal guest"></button></div>
+            <div class="scr" data-n="4" data-name="bills and levies"><img src="../screenshots/estatesphere-4.jpg" alt="EstateSphere bills and levies" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:8%;top:38%;width:68%;height:7%" data-go="!Demo prototype · no live transactions" aria-label="Pay outstanding"></button><button type="button" class="hs" style="left:68%;top:65%;width:29%;height:6%" data-go="!Demo prototype · no live transactions" aria-label="Pay now"></button><button type="button" class="hs" style="left:6%;top:92%;width:16%;height:7%" data-go="2" aria-label="Home tab"></button></div>
+            <div class="scr" data-n="5" data-name="airtime and data"><img src="../screenshots/estatesphere-5.jpg" alt="EstateSphere airtime and data" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:5%;top:27%;width:91%;height:9%" data-go="!Network selected (demo)" aria-label="Choose network"></button></div>
+            <div class="scr" data-n="6" data-name="electricity"><img src="../screenshots/estatesphere-6.jpg" alt="EstateSphere electricity" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:4%;top:30%;width:92%;height:60%" data-go="!Electricity company selected (demo)" aria-label="Choose company"></button></div>
+            <div class="scr" data-n="7" data-name="estate shuttle"><img src="../screenshots/estatesphere-7.jpg" alt="EstateSphere estate shuttle" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:17%;top:25%;width:66%;height:7%" data-go="!Ticket bought (demo)" aria-label="Buy ticket"></button></div>
+            <div class="scr" data-n="8" data-name="household"><img src="../screenshots/estatesphere-8.jpg" alt="EstateSphere household" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:2%;top:67%;width:96%;height:7%" data-go="!Invite sent (demo)" aria-label="Invite dependant"></button></div>
+              <div class="proto-toast" role="status"></div>
             </div>
           </div>
-          <div class="carousel-ui">
-            <button class="arrow prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <div class="dots"></div>
-            <button class="arrow next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">welcome</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </article>
       <article class="project" id="mra">
         <div class="reveal">
-          <div class="project-meta"><span class="idx">06</span><span class="badge live">Live on App Store &amp; Google Play</span></div>
+          <div class="project-meta"><span class="idx">07</span><span class="badge live">Live on App Store &amp; Google Play</span></div>
           <h3>MRA SWzone Estate App</h3>
           <p class="project-desc">Estate and community app for the Magodo Residents Association. I led end-to-end development: a Flutter (Riverpod) frontend and a NestJS backend with role-based access for residents, security and admins. Visitor QR tokens, emergency security and ambulance alerts, incident reporting, artisan and property directories, and airtime and data top-ups.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">Riverpod</span><span class="tag">NestJS</span><span class="tag">Role-based access</span></div>
           <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=southwestzone.mra.com" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.3v17.8c0 .6.2 1 .6 1.3l10-10.2zM17 8.9L5.4.6 14.6 9.9zM5.4 23.4L17 15.1l-2.4-2.4zM20.6 10.8l-2.7-1.5-2.6 2.7 2.6 2.7 2.7-1.6c.9-.5.9-1.8 0-2.3z"/></svg>Google Play</a><a class="store" href="https://apps.apple.com/ng/app/mra-swzone-estate-app/id6780545535" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.19 1.28-2.17 3.83.03 3.02 2.65 4.03 2.68 4.04l-.06.21zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a></div>
         </div>
-        <div class="project-media" data-carousel>
+        <div class="project-media" data-proto>
           <div class="phone">
-            <div class="track" tabindex="0" aria-label="MRA SWzone Estate App screenshots">
-            <img src="../screenshots/mra-1.jpg" alt="MRA SWzone Estate App sign in" loading="lazy" decoding="async">
-            <img src="../screenshots/mra-2.jpg" alt="MRA SWzone Estate App dashboard" loading="lazy" decoding="async">
-            <img src="../screenshots/mra-3.jpg" alt="MRA SWzone Estate App emergency alerts" loading="lazy" decoding="async">
-            <img src="../screenshots/mra-4.jpg" alt="MRA SWzone Estate App report incident" loading="lazy" decoding="async">
-            <img src="../screenshots/mra-5.jpg" alt="MRA SWzone Estate App services" loading="lazy" decoding="async">
-            <img src="../screenshots/mra-6.jpg" alt="MRA SWzone Estate App properties" loading="lazy" decoding="async">
+            <div class="proto-screen" aria-live="polite">
+            <div class="scr on" data-n="1" data-name="sign in"><img src="../screenshots/mra-1.jpg" alt="MRA SWzone Estate App sign in" loading="lazy" decoding="async"><button type="button" class="hs" style="left:4%;top:61%;width:92%;height:7%" data-go="2" aria-label="Sign in"></button></div>
+            <div class="scr" data-n="2" data-name="dashboard"><img src="../screenshots/mra-2.jpg" alt="MRA SWzone Estate App dashboard" loading="lazy" decoding="async"><button type="button" class="hs" style="left:62%;top:35%;width:30%;height:12%" data-go="3" aria-label="Ambulance"></button><button type="button" class="hs" style="left:7%;top:35%;width:30%;height:12%" data-go="!Security alert sent (demo)" aria-label="Security alert"></button><button type="button" class="hs" style="left:70%;top:52%;width:27%;height:15%" data-go="4" aria-label="All services"></button><button type="button" class="hs" style="left:3%;top:52%;width:30%;height:15%" data-go="!Report an incident (demo)" aria-label="Report incident"></button><button type="button" class="hs" style="left:80%;top:69%;width:18%;height:5%" data-go="6" aria-label="View all activities"></button></div>
+            <div class="scr" data-n="3" data-name="emergency alerts"><img src="../screenshots/mra-3.jpg" alt="MRA SWzone Estate App emergency alerts" loading="lazy" decoding="async"><button type="button" class="hs" style="left:38%;top:59%;width:18%;height:7%" data-go="back" aria-label="Cancel"></button><button type="button" class="hs" style="left:57%;top:59%;width:33%;height:7%" data-go="!Ambulance requested (demo)" aria-label="Call ambulance"></button></div>
+            <div class="scr" data-n="4" data-name="report incident"><img src="../screenshots/mra-4.jpg" alt="MRA SWzone Estate App report incident" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:67%;top:33%;width:30%;height:15%" data-go="5" aria-label="Properties"></button><button type="button" class="hs" style="left:3%;top:17%;width:29%;height:14%" data-go="!Visitor token (demo)" aria-label="Visitor token"></button></div>
+            <div class="scr" data-n="5" data-name="services"><img src="../screenshots/mra-5.jpg" alt="MRA SWzone Estate App services" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:57%;top:53%;width:29%;height:7%" data-go="!Property details (demo)" aria-label="View details"></button></div>
+            <div class="scr" data-n="6" data-name="properties"><img src="../screenshots/mra-6.jpg" alt="MRA SWzone Estate App properties" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:10%;width:12%;height:5%" data-go="back" aria-label="Back"></button></div>
+              <div class="proto-toast" role="status"></div>
             </div>
           </div>
-          <div class="carousel-ui">
-            <button class="arrow prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <div class="dots"></div>
-            <button class="arrow next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">sign in</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </article>
       <article class="project" id="mp">
         <div class="reveal">
-          <div class="project-meta"><span class="idx">07</span><span class="badge live">Live on App Store &amp; Google Play</span></div>
+          <div class="project-meta"><span class="idx">08</span><span class="badge live">Live on App Store &amp; Google Play</span></div>
           <h3>Macropay</h3>
           <p class="project-desc">Cross-platform fintech app with virtual account creation, payment processing, airtime and data top-ups, and identity verification. Built with Flutter and Cubit.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">Cubit</span><span class="tag">Virtual accounts</span><span class="tag">Payment APIs</span><span class="tag">KYC</span></div>
           <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=macrotech.app.pay.ng" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.3v17.8c0 .6.2 1 .6 1.3l10-10.2zM17 8.9L5.4.6 14.6 9.9zM5.4 23.4L17 15.1l-2.4-2.4zM20.6 10.8l-2.7-1.5-2.6 2.7 2.6 2.7 2.7-1.6c.9-.5.9-1.8 0-2.3z"/></svg>Google Play</a><a class="store" href="https://apps.apple.com/ng/app/macropay/id6752791529" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.19 1.28-2.17 3.83.03 3.02 2.65 4.03 2.68 4.04l-.06.21zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a></div>
         </div>
-        <div class="project-media" data-carousel>
+        <div class="project-media" data-proto>
           <div class="phone">
-            <div class="track" tabindex="0" aria-label="Macropay screenshots">
-            <img src="../screenshots/mp-1.jpg" alt="Macropay login" loading="lazy" decoding="async">
-            <img src="../screenshots/mp-2.jpg" alt="Macropay register" loading="lazy" decoding="async">
-            <img src="../screenshots/mp-3.jpg" alt="Macropay dashboard" loading="lazy" decoding="async">
-            <img src="../screenshots/mp-4.jpg" alt="Macropay services" loading="lazy" decoding="async">
-            <img src="../screenshots/mp-5.jpg" alt="Macropay send money" loading="lazy" decoding="async">
-            <img src="../screenshots/mp-6.jpg" alt="Macropay airtime" loading="lazy" decoding="async">
+            <div class="proto-screen" aria-live="polite">
+            <div class="scr on" data-n="1" data-name="login"><img src="../screenshots/mp-1.jpg" alt="Macropay login" loading="lazy" decoding="async"><button type="button" class="hs" style="left:5%;top:78%;width:90%;height:7%" data-go="3" aria-label="Sign in"></button><button type="button" class="hs" style="left:28%;top:90%;width:44%;height:5%" data-go="2" aria-label="Create an account"></button></div>
+            <div class="scr" data-n="2" data-name="register"><img src="../screenshots/mp-2.jpg" alt="Macropay register" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:9%;width:12%;height:5%" data-go="back" aria-label="Back"></button></div>
+            <div class="scr" data-n="3" data-name="dashboard"><img src="../screenshots/mp-3.jpg" alt="Macropay dashboard" loading="lazy" decoding="async"><button type="button" class="hs" style="left:2%;top:25%;width:36%;height:9%" data-go="5" aria-label="Send money"></button><button type="button" class="hs" style="left:40%;top:25%;width:58%;height:9%" data-go="!Demo prototype · no live transactions" aria-label="Fund wallet"></button><button type="button" class="hs" style="left:80%;top:54%;width:19%;height:5%" data-go="4" aria-label="All services"></button><button type="button" class="hs" style="left:2%;top:58%;width:21%;height:13%" data-go="6" aria-label="Airtime"></button><button type="button" class="hs" style="left:86%;top:9%;width:12%;height:6%" data-go="1" aria-label="Log out"></button></div>
+            <div class="scr" data-n="4" data-name="services"><img src="../screenshots/mp-4.jpg" alt="Macropay services" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:9%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:4%;top:16%;width:31%;height:15%" data-go="6" aria-label="Airtime"></button></div>
+            <div class="scr" data-n="5" data-name="send money"><img src="../screenshots/mp-5.jpg" alt="Macropay send money" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:9%;width:12%;height:5%" data-go="back" aria-label="Back"></button></div>
+            <div class="scr" data-n="6" data-name="airtime"><img src="../screenshots/mp-6.jpg" alt="Macropay airtime" loading="lazy" decoding="async"><button type="button" class="hs" style="left:1%;top:9%;width:12%;height:5%" data-go="back" aria-label="Back"></button><button type="button" class="hs" style="left:5%;top:79%;width:90%;height:7%" data-go="!Demo prototype · no live transactions" aria-label="Recharge"></button></div>
+              <div class="proto-toast" role="status"></div>
             </div>
           </div>
-          <div class="carousel-ui">
-            <button class="arrow prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <div class="dots"></div>
-            <button class="arrow next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">login</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </article>
       <article class="project" id="nc">
         <div class="reveal">
-          <div class="project-meta"><span class="idx">08</span><span class="badge live">Live on App Store &amp; Google Play</span></div>
+          <div class="project-meta"><span class="idx">09</span><span class="badge live">Live on App Store &amp; Google Play</span></div>
           <h3>Nourished Choice</h3>
           <p class="project-desc">End-to-end food delivery platform: a Flutter mobile app on a NestJS and Prisma backend, with REST APIs, relational data modelling for menus, orders and payments, and authentication. Browse categories, order and pay in one app.</p>
           <div class="tags"><span class="tag">Flutter</span><span class="tag">NestJS</span><span class="tag">Prisma</span><span class="tag">Payment APIs</span><span class="tag">Full stack</span></div>
           <div class="stores"><a class="store" href="https://play.google.com/store/apps/details?id=app.nourishedchoice.mobile" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8a1.5 1.5 0 0 0-.6 1.3v17.8c0 .6.2 1 .6 1.3l10-10.2zM17 8.9L5.4.6 14.6 9.9zM5.4 23.4L17 15.1l-2.4-2.4zM20.6 10.8l-2.7-1.5-2.6 2.7 2.6 2.7 2.7-1.6c.9-.5.9-1.8 0-2.3z"/></svg>Google Play</a><a class="store" href="https://apps.apple.com/us/app/nourished-choice/id6755403177" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.8-.91.65.03 2.47.26 3.64 1.98l-.09.06c-.22.14-2.19 1.28-2.17 3.83.03 3.02 2.65 4.03 2.68 4.04l-.06.21zM13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/></svg>App Store</a></div>
         </div>
-        <div class="project-media" data-carousel>
+        <div class="project-media" data-proto>
           <div class="phone">
-            <div class="track" tabindex="0" aria-label="Nourished Choice screenshots">
-            <img src="../screenshots/nc-1.jpg" alt="Nourished Choice login" loading="lazy" decoding="async">
-            <img src="../screenshots/nc-2.jpg" alt="Nourished Choice register" loading="lazy" decoding="async">
-            <img src="../screenshots/nc-3.jpg" alt="Nourished Choice home" loading="lazy" decoding="async">
-            <img src="../screenshots/nc-4.jpg" alt="Nourished Choice profile" loading="lazy" decoding="async">
-            <img src="../screenshots/nc-5.jpg" alt="Nourished Choice orders" loading="lazy" decoding="async">
-            <img src="../screenshots/nc-6.jpg" alt="Nourished Choice support" loading="lazy" decoding="async">
+            <div class="proto-screen" aria-live="polite">
+            <div class="scr on" data-n="1" data-name="login"><img src="../screenshots/nc-1.jpg" alt="Nourished Choice login" loading="lazy" decoding="async"><button type="button" class="hs" style="left:10%;top:80%;width:80%;height:8%" data-go="3" aria-label="Sign in"></button><button type="button" class="hs" style="left:40%;top:94%;width:45%;height:5%" data-go="2" aria-label="Sign up"></button></div>
+            <div class="scr" data-n="2" data-name="register"><img src="../screenshots/nc-2.jpg" alt="Nourished Choice register" loading="lazy" decoding="async"><button type="button" class="hs" style="left:2%;top:10%;width:12%;height:6%" data-go="back" aria-label="Back"></button></div>
+            <div class="scr" data-n="3" data-name="home"><img src="../screenshots/nc-3.jpg" alt="Nourished Choice home" loading="lazy" decoding="async"><button type="button" class="hs" style="left:20%;top:90%;width:18%;height:8%" data-go="5" aria-label="My orders tab"></button><button type="button" class="hs" style="left:60%;top:90%;width:16%;height:8%" data-go="4" aria-label="Profile tab"></button><button type="button" class="hs" style="left:80%;top:90%;width:18%;height:8%" data-go="6" aria-label="Support tab"></button><button type="button" class="hs" style="left:80%;top:10%;width:12%;height:5%" data-go="1" aria-label="Log out"></button><button type="button" class="hs" style="left:10%;top:77%;width:42%;height:6%" data-go="!Added to cart (demo)" aria-label="Add to cart"></button><button type="button" class="hs" style="left:58%;top:77%;width:40%;height:6%" data-go="!Added to cart (demo)" aria-label="Add to cart"></button></div>
+            <div class="scr" data-n="4" data-name="profile"><img src="../screenshots/nc-4.jpg" alt="Nourished Choice profile" loading="lazy" decoding="async"><button type="button" class="hs" style="left:2%;top:90%;width:14%;height:8%" data-go="3" aria-label="Home tab"></button><button type="button" class="hs" style="left:20%;top:90%;width:18%;height:8%" data-go="5" aria-label="My orders tab"></button><button type="button" class="hs" style="left:80%;top:90%;width:18%;height:8%" data-go="6" aria-label="Support tab"></button><button type="button" class="hs" style="left:5%;top:34%;width:92%;height:8%" data-go="5" aria-label="My orders"></button><button type="button" class="hs" style="left:5%;top:71%;width:92%;height:8%" data-go="6" aria-label="Support"></button></div>
+            <div class="scr" data-n="5" data-name="orders"><img src="../screenshots/nc-5.jpg" alt="Nourished Choice orders" loading="lazy" decoding="async"><button type="button" class="hs" style="left:2%;top:90%;width:14%;height:8%" data-go="3" aria-label="Home tab"></button><button type="button" class="hs" style="left:60%;top:90%;width:16%;height:8%" data-go="4" aria-label="Profile tab"></button><button type="button" class="hs" style="left:80%;top:90%;width:18%;height:8%" data-go="6" aria-label="Support tab"></button></div>
+            <div class="scr" data-n="6" data-name="support"><img src="../screenshots/nc-6.jpg" alt="Nourished Choice support" loading="lazy" decoding="async"><button type="button" class="hs" style="left:2%;top:90%;width:14%;height:8%" data-go="3" aria-label="Home tab"></button><button type="button" class="hs" style="left:20%;top:90%;width:18%;height:8%" data-go="5" aria-label="My orders tab"></button><button type="button" class="hs" style="left:60%;top:90%;width:16%;height:8%" data-go="4" aria-label="Profile tab"></button></div>
+              <div class="proto-toast" role="status"></div>
             </div>
           </div>
-          <div class="carousel-ui">
-            <button class="arrow prev" type="button" aria-label="Previous screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
-            <div class="dots"></div>
-            <button class="arrow next" type="button" aria-label="Next screen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button>
+          <div class="proto-ui">
+            <button class="arrow proto-back" type="button" aria-label="Back" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg></button>
+            <div class="proto-label"><span class="proto-name">login</span><span class="proto-hint">Tap the screen to explore</span></div>
+            <button class="arrow proto-restart" type="button" aria-label="Restart prototype"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></svg></button>
           </div>
         </div>
       </article>
@@ -258,12 +313,6 @@
       <div class="container">
         <div class="section-head"><div><span class="eyebrow">More projects</span><h2>Also built</h2></div></div>
         <div class="mini-grid">
-        <div class="card mini reveal">
-          <span class="idx">09</span>
-          <h3>OctopusTMS: unified multi-OEM POS SDK</h3>
-          <p>Native Android (Kotlin) SDK that puts four payment-terminal makers, HorizonPay, Topwise, Dspread and Morefun, behind one API. Runtime device detection, EMV and contactless, Mifare/NFC/CPU card reading, QR payments, PIN pad key injection and key management, and multi-printer support.</p>
-          <div class="tags"><span class="tag">Kotlin</span><span class="tag">EMV / contactless</span><span class="tag">Key management</span></div>
-        </div>
         <div class="card mini reveal">
           <span class="idx">10</span>
           <h3>Android POS and tap-and-pay</h3>

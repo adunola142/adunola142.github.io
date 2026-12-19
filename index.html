@@ -38,7 +38,7 @@
           <div class="reveal">
             <span class="status"><span class="dot-live"></span>Open to opportunities · Lagos, Nigeria</span>
             <h1>I build payment systems and mobile apps <span class="soft">people rely on every day.</span></h1>
-            <p class="hero-lede">I'm <strong>Adeyemi Misturah</strong>, a Lead Full Stack Developer working with <strong>Flutter</strong>, <strong>Kotlin</strong> and <strong>NestJS</strong>. My team's payment and POS systems run in hospitals, estates and the energy sector across Nigeria.</p>
+            <p class="hero-lede">I'm <strong>Adeyemi Misturah</strong>, a Lead Full Stack Developer working with <strong>Flutter</strong>, <strong>Kotlin</strong> and <strong>NestJS</strong>, in tech since 2017. I built <a href="pages/projects.html#octopustms" class="inline-link">OctopusTMS</a>, our multi-terminal POS SDK, and my team's payment and POS systems run in hospitals, estates and the energy sector across Nigeria.</p>
             <div class="hero-actions">
               <a href="pages/projects.html" class="btn btn-primary">View my work <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
               <a href="Adeyemi_Misturah_Resume_2026.pdf" class="btn btn-ghost" download><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12M6 11l6 6 6-6M5 20h14"/></svg>Download CV</a>
@@ -50,11 +50,32 @@
           </div>
         </div>
         <div class="stats reveal">
-          <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years building products</div></div>
+          <div class="stat"><div class="stat-num">9+</div><div class="stat-label">Years in tech, since 2017</div></div>
+          <div class="stat"><div class="stat-num">3+</div><div class="stat-label">Years shipping production apps</div></div>
           <div class="stat"><div class="stat-num">10</div><div class="stat-label">Hospitals using our payments</div></div>
           <div class="stat"><div class="stat-num">~200</div><div class="stat-label">POS terminals deployed</div></div>
           <div class="stat"><div class="stat-num">5+</div><div class="stat-label">Apps live on the stores</div></div>
         </div>
+      </div>
+    </section>
+
+    <section class="section tight-top">
+      <div class="container">
+      <div class="sdk reveal" id="octopustms">
+        <div class="sdk-copy">
+          <span class="sdk-kicker"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="6" width="12" height="12" rx="2"/><path d="M9 2v4M15 2v4M9 18v4M15 18v4M2 9h4M2 15h4M18 9h4M18 15h4"/></svg>Flagship engineering · Native Android SDK</span>
+          <h2>OctopusTMS: one SDK for four POS terminal makers</h2>
+          <p>I conceived, architected and built OctopusTMS, a Kotlin SDK that puts HorizonPay, Topwise, Dspread and Morefun terminals behind a single API. Our payment apps are written once and run on whichever terminal a client already owns, instead of one app per manufacturer. Card payments flow from the SDK to NIBSS for processing through a backend built by a teammate, and another teammate built the TMS dashboard. It powers the POS and tap-and-pay collections used in 10 hospitals and a filling station operator, with close to 200 terminals deployed.</p>
+          <ul class="sdk-caps"><li>NIBSS card processing</li><li>EMV chip & contactless</li><li>Mifare / NFC / CPU cards</li><li>QR payments</li><li>PIN pad key injection</li><li>Key management</li><li>Multi-printer support</li><li>Runtime device detection</li></ul>
+        </div>
+        <div class="sdk-diagram" aria-label="Diagram: payment apps call one OctopusTMS API, which drives four terminal makers">
+          <div class="sdk-node app">Flutter POS apps<span>Macro Invoicing · Hospital POS · Tap-and-pay</span></div>
+          <div class="sdk-link"></div>
+          <div class="sdk-node core"><strong>OctopusTMS</strong><span>One API · Kotlin · Cards via NIBSS</span></div>
+          <div class="sdk-fan"></div>
+          <div class="sdk-oems"><div class="sdk-oem">HorizonPay</div><div class="sdk-oem">Topwise</div><div class="sdk-oem">Dspread</div><div class="sdk-oem">Morefun</div></div>
+        </div>
+      </div>
       </div>
     </section>
 
